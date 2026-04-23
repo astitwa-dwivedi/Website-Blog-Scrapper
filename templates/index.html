@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexScrape | Universal Blog Extractor</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="background-elements">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </div>
+
+    <main class="container">
+        <header>
+            <div class="logo">
+                <i class="fa-solid fa-spider"></i>
+                <span>NexScrape</span>
+            </div>
+            <p class="subtitle">Extract blogs from any website into Excel instantly.</p>
+        </header>
+
+        <section class="scraper-card glass">
+            <form id="scrape-form">
+                <div class="input-group">
+                    <i class="fa-solid fa-link icon"></i>
+                    <input type="url" id="url-input" placeholder="https://example.com/blog" required>
+                    <button type="submit" id="scrape-btn">
+                        <span class="btn-text">Scrape Now</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </form>
+
+            <div id="loading" class="hidden">
+                <div class="spinner"></div>
+                <p>Analyzing website and extracting data...</p>
+            </div>
+
+            <div id="error-message" class="hidden error-box">
+                <i class="fa-solid fa-circle-exclamation"></i>
+                <span id="error-text"></span>
+            </div>
+
+            <div id="results" class="hidden result-box">
+                <div class="success-header">
+                    <i class="fa-solid fa-circle-check"></i>
+                    <h3 id="success-text">Success!</h3>
+                </div>
+                
+                <div class="sample-data">
+                    <h4>Sample Extracted Data</h4>
+                    <ul id="sample-list"></ul>
+                </div>
+
+                <a id="download-btn" href="#" class="btn-primary" download>
+                    <i class="fa-solid fa-file-excel"></i>
+                    Download Excel Sheet
+                </a>
+            </div>
+        </section>
+
+        <section class="features">
+            <div class="feature-item glass">
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                <h3>Smart Extraction</h3>
+                <p>Our algorithm intelligently identifies blog structures automatically.</p>
+            </div>
+            <div class="feature-item glass">
+                <i class="fa-solid fa-bolt"></i>
+                <h3>Lightning Fast</h3>
+                <p>Get your data in seconds, neatly organized without the hassle.</p>
+            </div>
+            <div class="feature-item glass">
+                <i class="fa-solid fa-table"></i>
+                <h3>Excel Ready</h3>
+                <p>Perfectly formatted .xlsx output ready for your analysis pipeline.</p>
+            </div>
+        </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
